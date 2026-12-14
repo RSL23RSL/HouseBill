@@ -1,0 +1,3 @@
+{ "name": "HouseBill", "short_name": "HouseBill", "start_url": "./index.html", "display": "standalone",
+  "background_color": "#0f1020", "theme_color": "#0f1020",
+  "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }] }

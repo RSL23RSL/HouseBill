@@ -1,0 +1,6 @@
+{
+  "appId": "com.housebill.app",
+  "appName": "HouseBill",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0f1020" }
+}
