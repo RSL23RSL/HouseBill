@@ -1,13 +1,20 @@
+
 name: Gerar APK do HouseBill
 
 on:
   push:
     branches: [ main, master ]
+    tags:
+      - 'v*'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v6
 
@@ -33,7 +40,16 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - uses: actions/upload-artifact@v6
+      - name: Upload APK como Artifact
+        uses: actions/upload-artifact@v6
         with:
           name: HouseBill-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publicar APK na Release
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          generate_release_notes: true
