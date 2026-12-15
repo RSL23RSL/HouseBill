@@ -200,7 +200,7 @@
       <div class="who-opt r"><input type="checkbox" id="chkR"><label for="chkR"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#0f1020" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>R</label></div>
     </div>
     <div class="field"><input id="desc" type="text" placeholder="Em que foi gasto? (ex.: Mercado)" maxlength="80" autocomplete="off"></div>
-    <div class="field money"><span>R$</span><input id="value" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></div>
+    <div class="field money"><span>R$</span><input id="value" type="text" inputmode="numeric" placeholder="0,00" autocomplete="off"></div>
     <button class="btn primary" id="btnAdd">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       Adicionar gasto
@@ -341,6 +341,14 @@
     save(); $("desc").value=""; $("value").value=""; render(); toast("Gasto adicionado ✓");
   });
   $("value").addEventListener("keydown",e=>{if(e.key==="Enter") $("btnAdd").click()});
+  // Máscara de valor: só dígitos; os dois últimos são os centavos (20050 -> 200,50; 150000 -> 1.500,00)
+  const valFmt=new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  $("value").addEventListener("input",e=>{
+    const el=e.target;
+    const digits=el.value.replace(/\D/g,"").replace(/^0+/,"").slice(0,11);
+    el.value=digits?valFmt.format(Number(digits)/100):"";
+    const end=el.value.length; try{el.setSelectionRange(end,end)}catch(_){}
+  });
 
   $("list").addEventListener("click",async e=>{
     const b=e.target.closest(".del"); if(!b) return;
